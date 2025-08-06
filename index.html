@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>YOUNG'S EXPERIMENT</title>
+    
+    <!-- Plotly kütüphanesi (grafik çizimi için) -->
+    <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+    
+    <!-- Stil (CSS) tanımları -->
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            text-align: center;
+            width: 100%;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            display: flex;
+            gap: 100px; /*duvar ve grafik arası boşluk*/
+            justify-content: center; /*duvarı ortala*/
+            align-items: center;
+            margin: 0 auto; /*sol boşluğu ayarla*/
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        /* Sol: Duvar ve yarıklar */
+        #wall {
+            width: 30px;
+            height: 400px;
+            background: linear-gradient(180deg, #333, #666);
+            position: relative;
+            border-radius: 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .slit {
+            width: 100%;
+            height: 15px;
+            background-color: #87CEEB;
+            position: absolute;
+            left: 0;
+            border-radius: 2px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .slit1 {
+            top: 140px;
+        }
+
+        .slit2 {
+            bottom: 140px;
+        }
+
+        #wave-source {
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        #wave-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible; /*SVG'nin dışına taşsa bile çizilsin */
+        }
+
+        /* Sağ: Grafik alanı */
+        #plot-graph {
+            width: 600px;
+            height: 400px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .wave {
+            opacity: 0.7;
+            filter: drop-shadow(0 0 2px rgba(135, 206, 235, 0.5));
+        }
+
+        .parameters {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Young's Double Slit Experiment</h1>
+    
+    <div class="parameters">
+        <strong>Parameters:</strong><br>
+        λ = 500 nm<br>
+        d = 1 mm<br>
+        a = 0.2 mm<br>
+        L = 1 m
+    </div>
+
+    <div class="container">
+        <!-- Dalga kaynağı (sol taraf) -->
+        <div id="wave-source">
+            <svg id="wave-svg"></svg>
+        </div>
+
+        <!-- Duvar ve yarıklar -->
+        <div id="wall">
+            <div class="slit slit1"></div>
+            <div class="slit slit2"></div>
+        </div>
+
+        <!-- Sağ: Grafik -->
+        <div id="plot-graph"></div>
+    </div>
+
+    <!-- 🚀 Sayfa yüklendiğinde animasyonu başlat -->
+    <script>
+        window.onload = function () {
+            startSimulation(); // 🔁 Doğru fonksiyon adıyla güncellendi
+        };
+    </script>
+
+    <!-- JavaScript dosyası (fizik + grafik) -->
+    <script src="main.js"></script>
+</body>
+</html>
